@@ -1,0 +1,103 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-ready"
+version = "1.0.0"
+description = "Static CI/CD and live-URL scanner for AI agent web readiness, llms.txt, RFC 9727/9728, MCP server cards, A2A, WebMCP, and Bot Auth."
+readme = "README.md"
+authors = [
+    { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
+]
+maintainers = [
+    { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
+]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+keywords = [
+    "ai-agents",
+    "llms-txt",
+    "mcp",
+    "rfc9727",
+    "rfc9728",
+    "webmcp",
+    "a2a",
+    "security",
+    "rust",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Rust",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Internet :: WWW/HTTP",
+    "Typing :: Typed",
+]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8.0.0",
+    "pytest-cov>=4.1.0",
+    "hypothesis>=6.100.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=4.1.0",
+    "hypothesis>=6.100.0",
+    "ruff>=0.4.0",
+    "mypy>=1.9.0",
+    "bandit>=1.7.0",
+    "build>=1.1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/skupriienko/agent-ready"
+Repository = "https://github.com/skupriienko/agent-ready.git"
+Issues = "https://github.com/skupriienko/agent-ready/issues"
+
+[project.scripts]
+agent-ready = "agent_ready.cli:main"
+agent-ready-mcp = "agent_ready.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+agent_ready = ["py.typed", "rust_core/py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+python_files = ["test_*.py"]
+addopts = "-W error"
+markers = ["fuzz_long: long-running atheris fuzzing"]
+
+[tool.mutmut]
+paths_to_mutate = [
+    "src/agent_ready/scanner.py",
+    "src/agent_ready/rust_core/fallback.py",
+]
+tests_dir = ["tests/"]
+also_copy = ["pyproject.toml", "README.md", "LICENSE", "NOTICE", "examples/", "src/agent_ready/"]
+pytest_add_cli_args = ["-p", "no:randomly", "-p", "no:cacheprovider"]
+pytest_add_cli_args_test_selection = ["-m", "not fuzz_long"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true

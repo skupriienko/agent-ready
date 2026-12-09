@@ -2,6 +2,18 @@
 
 Websites silently break AI agents when `.well-known` discovery endpoints fall back to SPA HTML or omit `llms.txt`, RFC 9727/9728, MCP server cards, and Bot Auth JWKS. `agent-ready` scores static directories, bundles, and live origins across 12 protocols (0–100) with a Pure Safe Rust core and 6-tool Stdio MCP server.
 
+See [spec.md](spec.md) (mirrored at [docs/spec.md](docs/spec.md)) for the full 100-point rubric, SSRF threat model, SPA HTML trap formalization, and MCP contract.
+
+## Why Teams Need This — User & Customer Pain Points Solved
+
+| Team / Buyer Pain | Root Cause | How `agent-ready` Solves It |
+| :--- | :--- | :--- |
+| **Silent SPA HTML Fallback** | Nginx/CDN `try_files $uri /index.html` returns HTTP 200 HTML for `/.well-known/*` and `/llms.txt`. | Pure Safe Rust worker (`agent-ready-worker`) flags `<!doctype html`, `<html`, `#root`, and `#app` traps before JSON parsing, awarding `0` points with exact remediation hints. |
+| **Fragmented Discovery Specs** | Teams struggle to track 12 evolving standards (`llms.txt`, RFC 9727/9728/8414/8288, SEP-1649, A2A, WebMCP, DNS-AID). | `scaffold` generates a 100/100 compliant `.well-known/` + `llms.txt` bundle; `scan` scores every pillar on a deterministic 0–100 rubric. |
+| **Unverified Skill Integrity** | Agent Skills v0.2.0 indexes break silently when `sha256` digests drift from hosted skill files. | `_eval_agent_skills` verifies 64-hex `sha256` digests against local bundle contents and fails on mismatch. |
+| **SSRF Risk in Live Scanners** | Scanning user-supplied URLs can probe cloud metadata (`169.254.169.254`) or internal RFC 1918 services. | `validate_public_url` resolves DNS and blocks loopback, private, link-local, reserved, and multicast IPs before any socket opens. |
+| **CI/CD & Agent Gate Gaps** | Manual spot-checks miss regressions during frontend deploys. | `--ci --min-score 90 --format sarif` exports SARIF 2.1.0 for GitHub Code Scanning; `agent-ready-mcp` exposes 6 bounded JSON-RPC tools. |
+
 ## Quickstart
 
 ```bash
@@ -27,12 +39,33 @@ agent-ready scan ./dist --ci --min-score 90
 | `webmcp-declarative` | WebMCP `registerTool` / `webmcp.json` | 6 |
 | `dns-aid-svcb` | DNS-AID `SVCB`/`HTTPS` Manifest | 6 |
 
-## CLI & MCP Usage
+## Runnable Examples (CLI, Python SDK, MCP JSON-RPC)
 
-- `agent-ready scan <dir_or_url> --ci --min-score 80 --format json|markdown|sarif|prompt`
-- `agent-ready scaffold <out_dir> --base-url https://example.com`
-- `agent-ready pillars`
-- `agent-ready mcp` (or `agent-ready-mcp`)
+### CLI
+
+```bash
+agent-ready pillars
+agent-ready scan ./dist --ci --min-score 80 --format markdown
+agent-ready scan https://example.com --format sarif
+```
+
+### Python SDK
+
+```python
+from pathlib import Path
+from agent_ready.remediation import scaffold_well_known
+from agent_ready.scanner import scan_directory
+
+scaffold_well_known(Path("./dist"), base_url="https://example.com", service_name="Example API")
+report = scan_directory(Path("./dist"), min_score=90)
+print(report.score, report.grade, report.passed)
+```
+
+### Stdio MCP JSON-RPC 2.0
+
+```bash
+printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"agent_ready_pillars","arguments":{}}}' | agent-ready-mcp
+```
 
 ## When NOT to Use
 

@@ -86,7 +86,7 @@ def scaffold_well_known(
         json.dumps(
             {
                 "name": service_name,
-                "version": "1.0.0",
+                "version": "1.0.1",
                 "transport": "streamable-http",
                 "endpoints": {"http": f"{origin}/mcp"},
             },

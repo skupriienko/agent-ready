@@ -8,7 +8,7 @@ from .remediation import generate_remediation_prompt, scaffold_well_known
 from .rust_core import PayloadMetrics, inspect_payload, inspect_payload_py
 from .scanner import scan_bundle, scan_directory, scan_url, validate_public_url
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 __all__ = [
     "PILLAR_BY_ID",

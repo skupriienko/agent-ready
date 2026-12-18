@@ -14,12 +14,30 @@ from .scanner import scan_bundle, scan_directory
 MAX_MCP_CHARS = 8000
 
 MCP_TOOLS: tuple[dict[str, Any], ...] = (
-    {"name": "agent_ready_scan_dir", "description": "Scan a static web root directory across 12 AI-agent discovery pillars."},
-    {"name": "agent_ready_scan_bundle", "description": "Scan an in-memory path->content bundle across 12 AI-agent discovery pillars."},
-    {"name": "agent_ready_remediate", "description": "Generate remediation prompt instructions from a directory scan."},
-    {"name": "agent_ready_scaffold", "description": "Scaffold a 100/100 compliant .well-known/ and llms.txt bundle."},
-    {"name": "agent_ready_pillars", "description": "List all 12 EXP-024 + llms.txt discovery pillars and weights."},
-    {"name": "agent_ready_sarif", "description": "Export SARIF 2.1.0 findings for a static web root directory."},
+    {
+        "name": "agent_ready_scan_dir",
+        "description": "Scan a static web root directory across 12 AI-agent discovery pillars.",
+    },
+    {
+        "name": "agent_ready_scan_bundle",
+        "description": "Scan an in-memory path->content bundle across 12 AI-agent discovery pillars.",
+    },
+    {
+        "name": "agent_ready_remediate",
+        "description": "Generate remediation prompt instructions from a directory scan.",
+    },
+    {
+        "name": "agent_ready_scaffold",
+        "description": "Scaffold a 100/100 compliant .well-known/ and llms.txt bundle.",
+    },
+    {
+        "name": "agent_ready_pillars",
+        "description": "List all 12 EXP-024 + llms.txt discovery pillars and weights.",
+    },
+    {
+        "name": "agent_ready_sarif",
+        "description": "Export SARIF 2.1.0 findings for a static web root directory.",
+    },
 )
 
 

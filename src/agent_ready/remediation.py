@@ -49,7 +49,9 @@ def scaffold_well_known(
                 "linkset": [
                     {
                         "anchor": f"{origin}/api",
-                        "service-desc": [{"href": f"{origin}/openapi.json", "type": "application/openapi+json"}],
+                        "service-desc": [
+                            {"href": f"{origin}/openapi.json", "type": "application/openapi+json"}
+                        ],
                     }
                 ]
             },
@@ -108,7 +110,9 @@ def scaffold_well_known(
         + "\n",
     )
 
-    skill_content = f"# {service_name} Skill\n\nUse `/.well-known/mcp/server-card.json` for discovery.\n"
+    skill_content = (
+        f"# {service_name} Skill\n\nUse `/.well-known/mcp/server-card.json` for discovery.\n"
+    )
     _write(".well-known/agent-skills/default/SKILL.md", skill_content)
     skill_sha = hashlib.sha256(skill_content.encode("utf-8")).hexdigest()
     _write(
@@ -159,11 +163,7 @@ def scaffold_well_known(
     _write(
         ".well-known/webmcp.json",
         json.dumps(
-            {
-                "tools": [
-                    {"name": "search_docs", "description": "Search service documentation."}
-                ]
-            },
+            {"tools": [{"name": "search_docs", "description": "Search service documentation."}]},
             indent=2,
         )
         + "\n",
@@ -193,5 +193,7 @@ def generate_remediation_prompt(report: ScanReport) -> str:
         "",
     ]
     for p in failing:
-        lines.append(f"- [{p.pillar_id}] ({p.points}/{p.max_points} pts, {p.spec_ref}): {p.remediation}")
+        lines.append(
+            f"- [{p.pillar_id}] ({p.points}/{p.max_points} pts, {p.spec_ref}): {p.remediation}"
+        )
     return "\n".join(lines)

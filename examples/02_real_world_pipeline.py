@@ -1,4 +1,5 @@
 """Detect SPA HTML fallback traps on .well-known endpoints and export SARIF."""
+
 import json
 
 from agent_ready import generate_remediation_prompt, scan_bundle

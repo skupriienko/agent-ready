@@ -125,8 +125,16 @@ def _eval_rfc8414(norm: dict[str, str]) -> tuple[int, str, str]:
             return 8, "pass", "Valid RFC 8414 authorization-server metadata"
         return 4, "partial", "Missing 'issuer' or 'token_endpoint'"
     auth_md = norm.get("/auth.md")
-    if auth_md is not None and not inspect_payload(auth_md).is_html_spa and len(auth_md.strip()) > 0:
-        return 6, "partial", "Found /auth.md (add /.well-known/oauth-authorization-server for full score)"
+    if (
+        auth_md is not None
+        and not inspect_payload(auth_md).is_html_spa
+        and len(auth_md.strip()) > 0
+    ):
+        return (
+            6,
+            "partial",
+            "Found /auth.md (add /.well-known/oauth-authorization-server for full score)",
+        )
     return 0, "missing", "Neither RFC 8414 metadata nor /auth.md found"
 
 
@@ -327,12 +335,20 @@ def validate_public_url(url: str, *, allow_local: bool = False) -> str:
             ips = [ip_obj]
         except ValueError:
             try:
-                infos = socket.getaddrinfo(host, parsed.port or (443 if parsed.scheme == "https" else 80))
+                infos = socket.getaddrinfo(
+                    host, parsed.port or (443 if parsed.scheme == "https" else 80)
+                )
                 ips = [ipaddress.ip_address(info[4][0]) for info in infos]
             except OSError:
                 ips = []
         for ip in ips:
-            if ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved or ip.is_multicast:
+            if (
+                ip.is_private
+                or ip.is_loopback
+                or ip.is_link_local
+                or ip.is_reserved
+                or ip.is_multicast
+            ):
                 raise ValueError(f"SSRF guard blocked non-public IP {ip} for {host!r}")
     return f"{parsed.scheme}://{parsed.netloc}"
 

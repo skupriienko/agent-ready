@@ -1,4 +1,5 @@
 """Quickstart: scaffold a 100/100 compliant AI-discovery bundle and scan it."""
+
 import tempfile
 from pathlib import Path
 

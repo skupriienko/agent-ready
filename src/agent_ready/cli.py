@@ -15,15 +15,21 @@ from .scanner import scan_directory, scan_url
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="agent-ready", description="AI-agent web readiness scanner.")
+    parser = argparse.ArgumentParser(
+        prog="agent-ready", description="AI-agent web readiness scanner."
+    )
     sub = parser.add_subparsers(dest="command", required=True)
 
     scan_p = sub.add_parser("scan", help="Scan a static directory or HTTP(S) URL.")
     scan_p.add_argument("target", help="Directory path or HTTP(S) URL.")
-    scan_p.add_argument("--min-score", type=int, default=80, help="CI minimum passing score (0-100).")
+    scan_p.add_argument(
+        "--min-score", type=int, default=80, help="CI minimum passing score (0-100)."
+    )
     scan_p.add_argument("--ci", action="store_true", help="Exit 1 if score < --min-score.")
     scan_p.add_argument("--format", choices=("json", "markdown", "sarif", "prompt"), default="json")
-    scan_p.add_argument("--allow-local", action="store_true", help="Allow localhost/private URLs in scan_url.")
+    scan_p.add_argument(
+        "--allow-local", action="store_true", help="Allow localhost/private URLs in scan_url."
+    )
 
     scaf_p = sub.add_parser("scaffold", help="Generate a 100/100 compliant .well-known/ bundle.")
     scaf_p.add_argument("out_dir", help="Target output directory.")
@@ -53,8 +59,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0
 
     if args.command == "scaffold":
-        created = scaffold_well_known(Path(args.out_dir), base_url=args.base_url, service_name=args.name)
-        sys.stdout.write(json.dumps({"created": len(created), "out_dir": args.out_dir}, indent=2) + "\n")
+        created = scaffold_well_known(
+            Path(args.out_dir), base_url=args.base_url, service_name=args.name
+        )
+        sys.stdout.write(
+            json.dumps({"created": len(created), "out_dir": args.out_dir}, indent=2) + "\n"
+        )
         return 0
 
     if args.command == "mcp":
